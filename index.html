@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>KOR.FIT — Forge Your Best Self</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@400;600;700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --black: #080808;
+    --deep: #0f0f0f;
+    --panel: #161616;
+    --yellow: #E8FF00;
+    --yellow2: #c8e000;
+    --white: #f5f5f0;
+    --gray: #888;
+    --red: #FF2D2D;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* Custom cursor */
+  .cursor {
+    width: 12px; height: 12px;
+    background: var(--yellow);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 9999;
+    transition: transform 0.1s ease;
+    mix-blend-mode: difference;
+  }
+  .cursor-ring {
+    width: 36px; height: 36px;
+    border: 1.5px solid var(--yellow);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 9998;
+    transition: all 0.15s ease;
+    mix-blend-mode: difference;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 22px 48px;
+    background: rgba(8,8,8,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(232,255,0,0.08);
+  }
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem;
+    letter-spacing: 0.08em;
+    color: var(--yellow);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--white); }
+  .nav-links { display: flex; gap: 36px; list-style: none; }
+  .nav-links a {
+    color: var(--gray);
+    text-decoration: none;
+    font-size: 0.8rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    font-weight: 500;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--yellow); }
+  .nav-cta {
+    background: var(--yellow);
+    color: var(--black);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    border: none;
+    padding: 10px 24px;
+    font-size: 0.9rem;
+    cursor: none;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .nav-cta:hover { background: var(--yellow2); transform: scale(1.04); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-left {
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 160px 64px 80px 64px;
+    position: relative; z-index: 2;
+  }
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-size: 0.7rem; letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--yellow); font-weight: 600; margin-bottom: 32px;
+    opacity: 0; animation: fadeUp 0.8s 0.2s forwards;
+  }
+  .hero-tag::before {
+    content: ''; width: 32px; height: 1px; background: var(--yellow);
+  }
+  .hero-h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(5rem, 10vw, 9rem);
+    line-height: 0.9;
+    letter-spacing: 0.03em;
+    color: var(--white);
+    opacity: 0; animation: fadeUp 0.8s 0.4s forwards;
+  }
+  .hero-h1 .accent { color: var(--yellow); display: block; }
+  .hero-sub {
+    font-size: 1rem; color: var(--gray); line-height: 1.7;
+    max-width: 380px; margin-top: 28px;
+    font-weight: 300;
+    opacity: 0; animation: fadeUp 0.8s 0.6s forwards;
+  }
+  .hero-actions {
+    display: flex; align-items: center; gap: 24px; margin-top: 48px;
+    opacity: 0; animation: fadeUp 0.8s 0.8s forwards;
+  }
+  .btn-primary {
+    background: var(--yellow); color: var(--black);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.12em; font-size: 0.95rem;
+    padding: 16px 36px; border: none; cursor: none;
+    transition: background 0.2s, transform 0.15s;
+    text-decoration: none; display: inline-block;
+  }
+  .btn-primary:hover { background: var(--yellow2); transform: scale(1.04); }
+  .btn-ghost {
+    color: var(--white); font-size: 0.85rem;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 600; text-transform: uppercase;
+    letter-spacing: 0.12em; text-decoration: none;
+    display: flex; align-items: center; gap: 10px;
+    border-bottom: 1px solid rgba(255,255,255,0.25);
+    padding-bottom: 4px; transition: color 0.2s, border-color 0.2s;
+  }
+  .btn-ghost:hover { color: var(--yellow); border-color: var(--yellow); }
+  .btn-ghost svg { transition: transform 0.2s; }
+  .btn-ghost:hover svg { transform: translateX(4px); }
+
+  .hero-right {
+    position: relative; overflow: hidden;
+    opacity: 0; animation: fadeIn 1s 0.5s forwards;
+  }
+  .hero-img-bg {
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, #1a1a00 0%, #0a0a0a 60%);
+  }
+  .hero-graphic {
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+  }
+  /* Animated rings */
+  .ring {
+    position: absolute; border-radius: 50%; border: 1px solid rgba(232,255,0,0.15);
+    animation: pulse-ring 4s ease-in-out infinite;
+  }
+  .ring:nth-child(1) { width: 300px; height: 300px; animation-delay: 0s; }
+  .ring:nth-child(2) { width: 450px; height: 450px; animation-delay: 0.5s; border-color: rgba(232,255,0,0.08); }
+  .ring:nth-child(3) { width: 600px; height: 600px; animation-delay: 1s; border-color: rgba(232,255,0,0.04); }
+
+  .center-icon {
+    width: 180px; height: 180px;
+    background: var(--yellow);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    position: relative; z-index: 2;
+    animation: float 3s ease-in-out infinite;
+    box-shadow: 0 0 80px rgba(232,255,0,0.4), 0 0 160px rgba(232,255,0,0.15);
+  }
+  .center-icon svg { width: 80px; height: 80px; }
+
+  .hero-rating {
+    position: absolute; bottom: 60px; left: 64px;
+    display: flex; align-items: center; gap: 16px;
+    opacity: 0; animation: fadeUp 0.8s 1s forwards; z-index: 2;
+  }
+  .stars { color: var(--yellow); font-size: 1.1rem; letter-spacing: 2px; }
+  .rating-text { font-size: 0.75rem; color: var(--gray); line-height: 1.4; }
+  .rating-num { font-family: 'Bebas Neue'; font-size: 2.2rem; color: var(--yellow); line-height: 1; }
+
+  /* Scrolling ticker */
+  .ticker {
+    background: var(--yellow);
+    overflow: hidden; white-space: nowrap;
+    padding: 14px 0;
+  }
+  .ticker-inner {
+    display: inline-flex; gap: 0;
+    animation: ticker 20s linear infinite;
+  }
+  .ticker-item {
+    font-family: 'Bebas Neue'; font-size: 1.1rem;
+    letter-spacing: 0.15em; color: var(--black);
+    padding: 0 40px;
+  }
+  .ticker-dot { color: rgba(0,0,0,0.4); }
+
+  /* STATS */
+  .stats {
+    display: grid; grid-template-columns: repeat(4,1fr);
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+  .stat-item {
+    padding: 60px 48px;
+    border-right: 1px solid rgba(255,255,255,0.06);
+    position: relative; overflow: hidden;
+    transition: background 0.3s;
+  }
+  .stat-item:last-child { border-right: none; }
+  .stat-item::before {
+    content: ''; position: absolute; inset: 0;
+    background: var(--yellow);
+    transform: scaleY(0); transform-origin: bottom;
+    transition: transform 0.4s cubic-bezier(0.4,0,0.2,1);
+    z-index: 0;
+  }
+  .stat-item:hover::before { transform: scaleY(1); }
+  .stat-item:hover .stat-num,
+  .stat-item:hover .stat-label { color: var(--black); }
+  .stat-num, .stat-label { position: relative; z-index: 1; transition: color 0.3s; }
+  .stat-num {
+    font-family: 'Bebas Neue'; font-size: 4.5rem;
+    line-height: 1; color: var(--white);
+  }
+  .stat-label {
+    font-size: 0.75rem; letter-spacing: 0.2em;
+    text-transform: uppercase; color: var(--gray);
+    margin-top: 8px; font-weight: 500;
+  }
+
+  /* SECTION HEADER */
+  .section { padding: 120px 64px; }
+  .section-label {
+    font-size: 0.7rem; letter-spacing: 0.3em; text-transform: uppercase;
+    color: var(--yellow); font-weight: 600;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .section-label::before { content: ''; width: 24px; height: 1px; background: var(--yellow); }
+  .section-h2 {
+    font-family: 'Bebas Neue'; font-size: clamp(3rem, 6vw, 5.5rem);
+    line-height: 0.95; letter-spacing: 0.04em;
+    color: var(--white); margin-top: 20px;
+  }
+  .section-h2 em { color: var(--yellow); font-style: normal; }
+
+  /* FEATURES */
+  .features-grid {
+    display: grid; grid-template-columns: repeat(3,1fr);
+    gap: 2px; margin-top: 64px;
+  }
+  .feature-card {
+    background: var(--panel);
+    padding: 48px 40px;
+    position: relative; overflow: hidden;
+    transition: transform 0.3s;
+  }
+  .feature-card:hover { transform: translateY(-4px); }
+  .feature-card::after {
+    content: ''; position: absolute;
+    bottom: 0; left: 0; right: 0; height: 3px;
+    background: var(--yellow);
+    transform: scaleX(0); transform-origin: left;
+    transition: transform 0.4s cubic-bezier(0.4,0,0.2,1);
+  }
+  .feature-card:hover::after { transform: scaleX(1); }
+  .feature-icon {
+    width: 56px; height: 56px;
+    background: rgba(232,255,0,0.1);
+    border: 1px solid rgba(232,255,0,0.2);
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 28px;
+  }
+  .feature-icon svg { width: 26px; height: 26px; stroke: var(--yellow); }
+  .feature-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.5rem; font-weight: 700;
+    letter-spacing: 0.06em; text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .feature-desc {
+    font-size: 0.88rem; color: var(--gray);
+    line-height: 1.7; font-weight: 300;
+  }
+  .feature-num {
+    position: absolute; top: 24px; right: 28px;
+    font-family: 'Bebas Neue'; font-size: 4rem;
+    color: rgba(255,255,255,0.04); line-height: 1;
+    pointer-events: none;
+  }
+
+  /* REVIEWS */
+  .reviews-section { background: var(--deep); }
+  .reviews-grid {
+    display: grid; grid-template-columns: repeat(3,1fr);
+    gap: 24px; margin-top: 64px;
+  }
+  .review-card {
+    background: var(--panel);
+    padding: 36px 32px;
+    border: 1px solid rgba(255,255,255,0.04);
+    position: relative;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+  .review-card:hover { border-color: rgba(232,255,0,0.3); transform: translateY(-3px); }
+  .review-quote {
+    font-family: 'Bebas Neue'; font-size: 4rem;
+    color: var(--yellow); line-height: 0.7;
+    margin-bottom: 16px; opacity: 0.6;
+  }
+  .review-text {
+    font-size: 0.9rem; line-height: 1.75;
+    color: rgba(245,245,240,0.8); font-weight: 300;
+    margin-bottom: 28px;
+  }
+  .review-author {
+    display: flex; align-items: center; gap: 14px;
+  }
+  .review-avatar {
+    width: 40px; height: 40px; border-radius: 50%;
+    background: var(--yellow);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Bebas Neue'; font-size: 1.1rem; color: var(--black);
+    flex-shrink: 0;
+  }
+  .review-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700; font-size: 0.95rem;
+    letter-spacing: 0.08em; text-transform: uppercase;
+  }
+  .review-meta { font-size: 0.75rem; color: var(--gray); }
+  .review-stars { color: var(--yellow); font-size: 0.85rem; letter-spacing: 2px; margin-bottom: 6px; }
+
+  /* FACILITIES MARQUEE */
+  .facilities-section { padding: 80px 0; overflow: hidden; background: var(--black); }
+  .facilities-title {
+    text-align: center; margin-bottom: 48px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.75rem; letter-spacing: 0.3em;
+    text-transform: uppercase; color: var(--gray);
+  }
+  .marquee-wrap { position: relative; }
+  .marquee {
+    display: flex; gap: 0;
+    animation: marquee 18s linear infinite;
+    width: max-content;
+  }
+  .marquee-2 { animation: marquee2 22s linear infinite; margin-top: 12px; }
+  .marquee-pill {
+    background: var(--panel);
+    border: 1px solid rgba(255,255,255,0.06);
+    padding: 14px 28px; margin: 0 8px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 600; font-size: 1rem;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--white); white-space: nowrap;
+    transition: background 0.2s, border-color 0.2s;
+    flex-shrink: 0;
+  }
+  .marquee-pill.yellow {
+    background: var(--yellow); color: var(--black);
+    border-color: var(--yellow);
+  }
+
+  /* CTA BAND */
+  .cta-band {
+    background: var(--yellow);
+    padding: 100px 64px;
+    display: grid; grid-template-columns: 1fr auto;
+    align-items: center; gap: 48px;
+    position: relative; overflow: hidden;
+  }
+  .cta-band::before {
+    content: 'KOR.FIT';
+    font-family: 'Bebas Neue'; font-size: 18rem;
+    position: absolute; right: -20px; top: 50%;
+    transform: translateY(-50%);
+    color: rgba(0,0,0,0.06); line-height: 1;
+    pointer-events: none;
+  }
+  .cta-label {
+    font-size: 0.75rem; letter-spacing: 0.25em;
+    text-transform: uppercase; color: rgba(0,0,0,0.5);
+    font-weight: 600; margin-bottom: 16px;
+  }
+  .cta-h2 {
+    font-family: 'Bebas Neue'; font-size: clamp(3rem, 5vw, 4.5rem);
+    color: var(--black); line-height: 0.95;
+    letter-spacing: 0.04em;
+  }
+  .cta-actions { display: flex; flex-direction: column; gap: 14px; align-items: flex-end; flex-shrink: 0; }
+  .btn-dark {
+    background: var(--black); color: var(--yellow);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.12em; font-size: 0.95rem;
+    padding: 16px 36px; border: none; cursor: none;
+    transition: background 0.2s, transform 0.15s;
+    text-decoration: none; display: inline-block;
+  }
+  .btn-dark:hover { background: #1a1a1a; transform: scale(1.04); }
+  .cta-phone {
+    font-size: 0.85rem; color: rgba(0,0,0,0.55);
+    display: flex; align-items: center; gap: 8px;
+    font-weight: 500;
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--deep);
+    border-top: 1px solid rgba(255,255,255,0.06);
+    padding: 64px;
+    display: grid; grid-template-columns: 1.5fr 1fr 1fr;
+    gap: 48px;
+  }
+  .footer-logo {
+    font-family: 'Bebas Neue'; font-size: 2.8rem;
+    color: var(--yellow); letter-spacing: 0.08em;
+    margin-bottom: 16px;
+  }
+  .footer-logo span { color: var(--white); }
+  .footer-tagline { font-size: 0.85rem; color: var(--gray); line-height: 1.7; max-width: 260px; }
+  .footer-heading {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.75rem; letter-spacing: 0.25em;
+    text-transform: uppercase; color: var(--yellow);
+    margin-bottom: 20px; font-weight: 700;
+  }
+  .footer-links { list-style: none; }
+  .footer-links li { margin-bottom: 10px; }
+  .footer-links a {
+    font-size: 0.88rem; color: var(--gray); text-decoration: none;
+    transition: color 0.2s; font-weight: 300;
+  }
+  .footer-links a:hover { color: var(--white); }
+  .footer-bottom {
+    background: var(--black);
+    padding: 24px 64px;
+    display: flex; align-items: center; justify-content: space-between;
+    border-top: 1px solid rgba(255,255,255,0.04);
+  }
+  .footer-copy { font-size: 0.78rem; color: rgba(136,136,136,0.6); }
+  .footer-rating {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 0.78rem; color: var(--gray);
+  }
+  .footer-rating strong { color: var(--yellow); font-family: 'Bebas Neue'; font-size: 1.1rem; }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; } to { opacity: 1; }
+  }
+  @keyframes pulse-ring {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.05); opacity: 0.5; }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-14px); }
+  }
+  @keyframes ticker {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  @keyframes marquee2 {
+    from { transform: translateX(-50%); }
+    to { transform: translateX(0); }
+  }
+
+  /* SCROLL REVEAL */
+  .reveal {
+    opacity: 0; transform: translateY(40px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+
+  /* MOBILE */
+  @media(max-width: 900px) {
+    nav { padding: 18px 24px; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-left { padding: 120px 24px 60px; }
+    .hero-right { height: 320px; }
+    .hero-rating { left: 24px; bottom: 24px; }
+    .stats { grid-template-columns: repeat(2,1fr); }
+    .stat-item { padding: 40px 28px; }
+    .section { padding: 80px 24px; }
+    .features-grid { grid-template-columns: 1fr; }
+    .reviews-grid { grid-template-columns: 1fr; }
+    .cta-band { grid-template-columns: 1fr; padding: 60px 24px; }
+    .cta-actions { align-items: flex-start; }
+    footer { grid-template-columns: 1fr; padding: 48px 24px; }
+    .footer-bottom { padding: 20px 24px; flex-direction: column; gap: 8px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Custom Cursor -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">KOR<span>.FIT</span></a>
+  <ul class="nav-links">
+    <li><a href="#features">Training</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#facilities">Facilities</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="nav-cta">Join Now</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-tag">Madurai's Premier Fitness Center</div>
+    <h1 class="hero-h1">
+      FORGE<br>
+      YOUR<br>
+      <span class="accent">LIMITS.</span>
+    </h1>
+    <p class="hero-sub">
+      State-of-the-art equipment, expert trainers, and a community that pushes you to be your strongest self. Located at Pudur Vandipathai Road, Madurai.
+    </p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-primary">Start Today</a>
+      <a href="#features" class="btn-ghost">
+        Explore KOR.FIT
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+    <div class="hero-rating">
+      <div>
+        <div class="rating-num">4.9</div>
+        <div class="stars">★★★★★</div>
+      </div>
+      <div class="rating-text">
+        <strong style="color:var(--white);font-size:0.88rem;display:block;">36 Reviews</strong>
+        Rated Best Gym in Madurai
+      </div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-img-bg"></div>
+    <div class="hero-graphic">
+      <div class="ring"></div>
+      <div class="ring"></div>
+      <div class="ring"></div>
+      <div class="center-icon">
+        <!-- Dumbbell SVG -->
+        <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="6" y="32" width="14" height="16" rx="3" fill="#080808"/>
+          <rect x="16" y="28" width="10" height="24" rx="2" fill="#080808"/>
+          <rect x="60" y="32" width="14" height="16" rx="3" fill="#080808"/>
+          <rect x="54" y="28" width="10" height="24" rx="2" fill="#080808"/>
+          <rect x="26" y="37" width="28" height="6" rx="3" fill="#080808"/>
+          <rect x="8" y="34" width="12" height="12" rx="2" fill="rgba(0,0,0,0.3)"/>
+          <rect x="60" y="34" width="12" height="12" rx="2" fill="rgba(0,0,0,0.3)"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-inner">
+    <!-- duplicate for seamless loop -->
+    <span class="ticker-item">STRENGTH TRAINING</span><span class="ticker-dot ticker-item">◆</span>
+    <span class="ticker-item">IMPORTED MACHINES</span><span class="ticker-dot ticker-item">◆</span>
+    <span class="ticker-item">EXPERT TRAINERS</span><span class="ticker-dot ticker-item">◆</span>
+    <span class="ticker-item">FULL PLAY ARENA</span><span class="ticker-dot ticker-item">◆</span>
+    <span class="ticker-item">4.9 RATED</span><span class="ticker-dot ticker-item">◆</span>
+    <span class="ticker-item">STRENGTH TRAINING</span><span class="ticker-dot ticker-item">◆</span>
+    <span class="ticker-item">IMPORTED MACHINES</span><span class="ticker-dot ticker-item">◆</span>
+    <span class="ticker-item">EXPERT TRAINERS</span><span class="ticker-dot ticker-item">◆</span>
+    <span class="ticker-item">FULL PLAY ARENA</span><span class="ticker-dot ticker-item">◆</span>
+    <span class="ticker-item">4.9 RATED</span><span class="ticker-dot ticker-item">◆</span>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat-item reveal">
+    <div class="stat-num">4.9<span style="font-size:2rem;color:var(--yellow)">★</span></div>
+    <div class="stat-label">Google Rating</div>
+  </div>
+  <div class="stat-item reveal reveal-delay-1">
+    <div class="stat-num">36+</div>
+    <div class="stat-label">Happy Members</div>
+  </div>
+  <div class="stat-item reveal reveal-delay-2">
+    <div class="stat-num">100%</div>
+    <div class="stat-label">Imported Equipment</div>
+  </div>
+  <div class="stat-item reveal reveal-delay-3">
+    <div class="stat-num">1</div>
+    <div class="stat-label">Full Play Arena</div>
+  </div>
+</div>
+
+<!-- FEATURES -->
+<section class="section" id="features">
+  <div class="section-label">What We Offer</div>
+  <h2 class="section-h2">BUILT FOR<br><em>CHAMPIONS</em></h2>
+  <div class="features-grid">
+    <div class="feature-card reveal">
+      <div class="feature-num">01</div>
+      <div class="feature-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z"/></svg>
+      </div>
+      <div class="feature-title">Expert Trainers</div>
+      <div class="feature-desc">Our certified coaches provide personalized attention and tailored programs to help you hit every fitness milestone faster and smarter.</div>
+    </div>
+    <div class="feature-card reveal reveal-delay-1">
+      <div class="feature-num">02</div>
+      <div class="feature-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2" stroke-linecap="round"/><path stroke-linecap="round" d="M9 12h6M12 9v6"/></svg>
+      </div>
+      <div class="feature-title">Imported Machines</div>
+      <div class="feature-desc">Train on world-class imported equipment — engineered for peak performance, built for longevity, and maintained to perfection.</div>
+    </div>
+    <div class="feature-card reveal reveal-delay-2">
+      <div class="feature-num">03</div>
+      <div class="feature-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M18 18.72a9.094 9.094 0 003.741-.479 3 3 0 00-4.682-2.72m.94 3.198l.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0112 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 016 18.719m12 0a5.971 5.971 0 00-.941-3.197m0 0A5.995 5.995 0 0012 12.75a5.995 5.995 0 00-5.058 2.772m0 0a3 3 0 00-4.681 2.72 8.986 8.986 0 003.74.477m.94-3.197a5.971 5.971 0 00-.94 3.197M15 6.75a3 3 0 11-6 0 3 3 0 016 0zm6 3a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0zm-13.5 0a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0z"/></svg>
+      </div>
+      <div class="feature-title">Fitness Family</div>
+      <div class="feature-desc">More than a gym — it's a community. Friendly trainers, supportive members, and a motivating atmosphere that keeps you coming back.</div>
+    </div>
+    <div class="feature-card reveal">
+      <div class="feature-num">04</div>
+      <div class="feature-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v12m-3-2.818l.879.659c1.171.879 3.07.879 4.242 0 1.172-.879 1.172-2.303 0-3.182C13.536 12.219 12.768 12 12 12c-.725 0-1.45-.22-2.003-.659-1.106-.879-1.106-2.303 0-3.182s2.9-.879 4.006 0l.415.33M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+      </div>
+      <div class="feature-title">Pre-Workout Café</div>
+      <div class="feature-desc">Fuel your training with caffeine and supplements right on site. Never walk in underpowered — your best session starts with the right fuel.</div>
+    </div>
+    <div class="feature-card reveal reveal-delay-1">
+      <div class="feature-num">05</div>
+      <div class="feature-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3.75v4.5m0-4.5h4.5m-4.5 0L9 9M3.75 20.25v-4.5m0 4.5h4.5m-4.5 0L9 15M20.25 3.75h-4.5m4.5 0v4.5m0-4.5L15 9m5.25 11.25h-4.5m4.5 0v-4.5m0 4.5L15 15"/></svg>
+      </div>
+      <div class="feature-title">Full Play Arena</div>
+      <div class="feature-desc">Beyond weights — our full play arena includes a long jump pit and open space for functional training, athletics, and more.</div>
+    </div>
+    <div class="feature-card reveal reveal-delay-2">
+      <div class="feature-num">06</div>
+      <div class="feature-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/></svg>
+      </div>
+      <div class="feature-title">Hygienic & Spacious</div>
+      <div class="feature-desc">A pristine, well-maintained environment. Clean equipment, proper spacing, and a peaceful atmosphere where you can train without distraction.</div>
+    </div>
+  </div>
+</section>
+
+<!-- FACILITIES MARQUEE -->
+<div class="facilities-section" id="facilities">
+  <div class="facilities-title">Our Equipment & Facilities</div>
+  <div class="marquee-wrap">
+    <div class="marquee">
+      <!-- duplicated for infinite loop -->
+      <div class="marquee-pill yellow">Barbells</div>
+      <div class="marquee-pill">Cable Machines</div>
+      <div class="marquee-pill">Smith Machine</div>
+      <div class="marquee-pill yellow">Leg Press</div>
+      <div class="marquee-pill">Treadmills</div>
+      <div class="marquee-pill">Dumbbells</div>
+      <div class="marquee-pill yellow">Rowing Machine</div>
+      <div class="marquee-pill">Lat Pulldown</div>
+      <div class="marquee-pill">Chest Press</div>
+      <div class="marquee-pill yellow">Long Jump Pit</div>
+      <div class="marquee-pill">Barbells</div>
+      <div class="marquee-pill">Cable Machines</div>
+      <div class="marquee-pill">Smith Machine</div>
+      <div class="marquee-pill yellow">Leg Press</div>
+      <div class="marquee-pill">Treadmills</div>
+      <div class="marquee-pill">Dumbbells</div>
+      <div class="marquee-pill yellow">Rowing Machine</div>
+      <div class="marquee-pill">Lat Pulldown</div>
+      <div class="marquee-pill">Chest Press</div>
+      <div class="marquee-pill yellow">Long Jump Pit</div>
+    </div>
+  </div>
+  <div class="marquee-wrap" style="margin-top:12px">
+    <div class="marquee marquee-2">
+      <div class="marquee-pill">Pull-up Station</div>
+      <div class="marquee-pill yellow">Battle Ropes</div>
+      <div class="marquee-pill">Incline Bench</div>
+      <div class="marquee-pill">Cardio Zone</div>
+      <div class="marquee-pill yellow">Pre-Workout Café</div>
+      <div class="marquee-pill">Pec Deck</div>
+      <div class="marquee-pill yellow">T-Bar Row</div>
+      <div class="marquee-pill">Functional Zone</div>
+      <div class="marquee-pill">Shoulder Press</div>
+      <div class="marquee-pill yellow">Expert Coaching</div>
+      <div class="marquee-pill">Pull-up Station</div>
+      <div class="marquee-pill yellow">Battle Ropes</div>
+      <div class="marquee-pill">Incline Bench</div>
+      <div class="marquee-pill">Cardio Zone</div>
+      <div class="marquee-pill yellow">Pre-Workout Café</div>
+      <div class="marquee-pill">Pec Deck</div>
+      <div class="marquee-pill yellow">T-Bar Row</div>
+      <div class="marquee-pill">Functional Zone</div>
+      <div class="marquee-pill">Shoulder Press</div>
+      <div class="marquee-pill yellow">Expert Coaching</div>
+    </div>
+  </div>
+</div>
+
+<!-- REVIEWS -->
+<section class="section reviews-section" id="reviews">
+  <div class="section-label">Member Stories</div>
+  <h2 class="section-h2">REAL PEOPLE,<br><em>REAL RESULTS</em></h2>
+  <div class="reviews-grid">
+    <div class="review-card reveal">
+      <div class="review-stars">★★★★★</div>
+      <div class="review-quote">"</div>
+      <p class="review-text">KOR.FIT is not just a gym, it's a complete fitness family! The trainers are super friendly, motivating, and very supportive, always guiding with personal attention. The gym is spacious, hygienic, and well-equipped.</p>
+      <div class="review-author">
+        <div class="review-avatar">A</div>
+        <div>
+          <div class="review-name">Allwin David G</div>
+          <div class="review-meta">Member · 7 months ago</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card reveal reveal-delay-1">
+      <div class="review-stars">★★★★★</div>
+      <div class="review-quote">"</div>
+      <p class="review-text">I've been a member for over 6 months. KOR.FIT has state-of-the-art equipment, knowledgeable trainers and a friendly atmosphere that motivates me to attain my fitness goals. The energy and positive encouragement are unmatched.</p>
+      <div class="review-author">
+        <div class="review-avatar">K</div>
+        <div>
+          <div class="review-name">Keerthi2126</div>
+          <div class="review-meta">Member · 7 months ago</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card reveal reveal-delay-2">
+      <div class="review-stars">★★★★★</div>
+      <div class="review-quote">"</div>
+      <p class="review-text">All imported machines, a long jump pit, perfect full play arena. Expert trainers, caffeine on site — peaceful, relaxed, and very friendly staff. Awesome infrastructure — visit at least once!</p>
+      <div class="review-author">
+        <div class="review-avatar">AR</div>
+        <div>
+          <div class="review-name">Arunathlet</div>
+          <div class="review-meta">5 reviews · 7 photos · 1 year ago</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="cta-band" id="contact">
+  <div>
+    <div class="cta-label">Ready to Transform?</div>
+    <h2 class="cta-h2">YOUR BEST BODY<br>STARTS HERE.</h2>
+  </div>
+  <div class="cta-actions">
+    <a href="tel:09361006340" class="btn-dark">Call to Join →</a>
+    <div class="cta-phone">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="rgba(0,0,0,0.5)" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.64 19.79 19.79 0 01.22 1.03 2 2 0 012.22 1h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 15.92z"/></svg>
+      093610 06340
+    </div>
+    <div class="cta-phone">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="rgba(0,0,0,0.5)" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+      Pudur Vandipathai Rd, Madurai
+    </div>
+    <div class="cta-phone" style="font-size:0.8rem;">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="rgba(0,0,0,0.5)" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+      Open daily · Closes 9 PM
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <div class="footer-logo">KOR<span>.FIT</span></div>
+    <p class="footer-tagline">Madurai's most trusted fitness destination. Where sweat, discipline, and community converge to build champions.</p>
+  </div>
+  <div>
+    <div class="footer-heading">Explore</div>
+    <ul class="footer-links">
+      <li><a href="#features">Training Programs</a></li>
+      <li><a href="#facilities">Our Equipment</a></li>
+      <li><a href="#reviews">Member Reviews</a></li>
+      <li><a href="#contact">Join Now</a></li>
+    </ul>
+  </div>
+  <div>
+    <div class="footer-heading">Visit Us</div>
+    <ul class="footer-links">
+      <li><a href="#">Pudur Vandipathai Rd</a></li>
+      <li><a href="#">Reserve Line, Kurinjinagar</a></li>
+      <li><a href="#">Madurai, Tamil Nadu 625014</a></li>
+      <li><a href="tel:09361006340">093610 06340</a></li>
+    </ul>
+  </div>
+</footer>
+<div class="footer-bottom">
+  <div class="footer-copy">© 2024 KOR.FIT. All rights reserved.</div>
+  <div class="footer-rating">
+    <strong>4.9</strong> ★★★★★ on Google · 36 reviews
+  </div>
+</div>
+
+<script>
+  // Custom cursor
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    cursor.style.left = mx - 6 + 'px';
+    cursor.style.top = my - 6 + 'px';
+  });
+  function animateRing() {
+    rx += (mx - rx) * 0.12;
+    ry += (my - ry) * 0.12;
+    ring.style.left = rx - 18 + 'px';
+    ring.style.top = ry - 18 + 'px';
+    requestAnimationFrame(animateRing);
+  }
+  animateRing();
+
+  // Scale cursor on hover
+  document.querySelectorAll('a, button, .feature-card, .review-card, .stat-item').forEach(el => {
+    el.addEventListener('mouseenter', () => {
+      cursor.style.transform = 'scale(2.5)';
+      ring.style.transform = 'scale(1.4)';
+    });
+    el.addEventListener('mouseleave', () => {
+      cursor.style.transform = 'scale(1)';
+      ring.style.transform = 'scale(1)';
+    });
+  });
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => io.observe(el));
+
+  // Counter animation for stats
+  function animateCount(el, target, suffix='', dec=0) {
+    let start = 0, dur = 1800;
+    const step = (timestamp) => {
+      if (!start) start = timestamp;
+      const prog = Math.min((timestamp - start) / dur, 1);
+      const ease = 1 - Math.pow(1 - prog, 3);
+      const val = ease * target;
+      el.textContent = dec ? val.toFixed(dec) : Math.floor(val);
+      if (prog < 1) requestAnimationFrame(step);
+      else el.textContent = dec ? target.toFixed(dec) : target;
+    };
+    requestAnimationFrame(step);
+  }
+
+  const statNums = document.querySelectorAll('.stat-num');
+  const statObserver = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const el = e.target;
+        const text = el.textContent;
+        if (text.includes('4.9')) {
+          const numPart = el.querySelector('span') ? el : el;
+          animateCount({set textContent(v){ el.firstChild.textContent = v; }}, 4.9, '', 1);
+        } else if (text.includes('36')) {
+          animateCount({set textContent(v){ el.textContent = v + '+'; }}, 36);
+        } else if (text.includes('100')) {
+          animateCount({set textContent(v){ el.textContent = v + '%'; }}, 100);
+        }
+        statObserver.unobserve(el);
+      }
+    });
+  }, { threshold: 0.5 });
+  statNums.forEach(el => statObserver.observe(el));
+</script>
+</body>
+</html>
